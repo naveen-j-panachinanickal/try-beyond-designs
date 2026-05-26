@@ -110,6 +110,39 @@ p {
   gap: 10px;
 }
 
+.button-row {
+  flex: 1 1 220px;
+  justify-content: flex-end;
+}
+
+.tool-switch {
+  display: grid;
+  flex: 1 1 260px;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 4px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.tool-button {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: transparent;
+  color: #516073;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tool-button.is-active {
+  background: #0f766e;
+  color: #ffffff;
+}
+
 .primary-button,
 .secondary-button {
   display: inline-flex;
@@ -127,6 +160,11 @@ p {
 .primary-button {
   background: #0f766e;
   color: #ffffff;
+}
+
+.primary-button.is-disabled {
+  cursor: wait;
+  opacity: 0.72;
 }
 
 .primary-button input {
@@ -147,6 +185,7 @@ p {
 .panel-header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
   padding: 16px;
@@ -163,7 +202,66 @@ p {
   display: block;
   width: 100%;
   height: 560px;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.wall-line {
+  cursor: move;
+}
+
+.wall-handle {
+  cursor: grab;
+  fill: #ffffff;
+  stroke: #18212f;
+  stroke-width: 1.5;
+}
+
+.wall-handle.is-selected {
+  fill: #e8f4f1;
+  stroke: #0f766e;
+  stroke-width: 2.5;
+}
+
+.wall-handle:active {
+  cursor: grabbing;
+}
+
+.opening-marker {
+  pointer-events: auto;
   cursor: pointer;
+}
+
+.door-gap {
+  stroke: #ffffff;
+  stroke-linecap: round;
+  stroke-width: 14;
+}
+
+.door-leaf {
+  stroke: #7b4f34;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.door-swing {
+  fill: none;
+  stroke: #b9794f;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.window-symbol {
+  stroke: #247ea3;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.window-symbol.is-secondary {
+  stroke: #91cbe1;
+  stroke-width: 4;
 }
 
 .preview-canvas {
@@ -214,6 +312,11 @@ p {
   .button-row,
   .upload-actions {
     width: 100%;
+    justify-content: stretch;
+  }
+
+  .tool-switch {
+    width: 100%;
   }
 
   .primary-button,
@@ -225,4 +328,149 @@ p {
   .preview-canvas {
     height: 340px;
   }
+}
+
+.roof-toggle-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #516073;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.roof-toggle-button.is-active {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.roof-type-selector {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f1f5f9;
+}
+
+.roof-type-button {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.roof-type-button:hover {
+  color: #1e293b;
+}
+
+.roof-type-button.is-active {
+  background: #ffffff;
+  color: #0f766e;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.projects-panel {
+  border: 1px solid #d4dce6;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(36, 49, 66, 0.08);
+  padding: 16px;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.project-item:hover {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+}
+
+.project-item.is-active {
+  border-color: #0f766e;
+  background: #f0fdfa;
+}
+
+.project-name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-name-display {
+  flex: 1;
+  overflow: hidden;
+  color: #334155;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-item.is-active .project-name-display {
+  color: #0f766e;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  transition: all 0.15s ease;
+}
+
+.project-action-btn:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.project-action-btn.is-delete:hover {
+  background: #fee2e2;
+  color: #ef4444;
 }

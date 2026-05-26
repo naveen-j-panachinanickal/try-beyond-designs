@@ -11,11 +11,22 @@ export type Wall = {
   height: number;
 };
 
+export type OpeningType = "door" | "window";
+
+export type Opening = {
+  id: string;
+  type: OpeningType;
+  wallId: string;
+  position: Point;
+  width: number;
+  offset: number;
+};
+
 export type PlanGeometry = {
   scale_pixels_per_meter: number;
   walls: Wall[];
-  doors: unknown[];
-  windows: unknown[];
+  doors: Opening[];
+  windows: Opening[];
   rooms: unknown[];
 };
 
@@ -81,5 +92,16 @@ export function createWallFromPoints(start: Point, end: Point): Wall {
     end,
     thickness: 0.18,
     height: 3,
+  };
+}
+
+export function createOpening(type: OpeningType, wallId: string, position: Point): Opening {
+  return {
+    id: `${type}-${Date.now()}`,
+    type,
+    wallId,
+    position,
+    width: type === "door" ? 0.9 : 1.2,
+    offset: 0,
   };
 }
